@@ -27,6 +27,9 @@ First part of the lab was just to get the arduino program up and running on our 
 ![](https://github.com/csandersc142/BAE305-Sp19-Lab5/blob/master/2.png)
 https://www.arduino.cc/en/Tutorial/Blink
 
+![](https://github.com/csandersc142/BAE305-Sp19-Lab5/blob/master/101.png)
+
+https://www.arduino.cc/en/Tutorial/Blink
 
 ![](https://github.com/csandersc142/BAE305-Sp19-Lab5/blob/master/3.jpg)
 
@@ -36,6 +39,11 @@ For the next part, a potentiometer was connected to the arduino board. The 5V DC
 ![](https://github.com/csandersc142/BAE305-Sp19-Lab5/blob/master/4.png)
 
 ![](https://github.com/csandersc142/BAE305-Sp19-Lab5/blob/master/5.png)
+
+https://www.arduino.cc/en/Tutorial/AnalogReadSerial
+
+![](https://github.com/csandersc142/BAE305-Sp19-Lab5/blob/master/102.png)
+
 https://www.arduino.cc/en/Tutorial/AnalogReadSerial
 
 ![](https://github.com/csandersc142/BAE305-Sp19-Lab5/blob/master/6.jpg)
@@ -51,12 +59,12 @@ We then changed the analog count reading from the 0-1024 values to voltage.  Sin
 
 ![](https://github.com/csandersc142/BAE305-Sp19-Lab5/blob/master/10.jpg)
 
-We then hooked up 2 potentiometers together in series and hooked them up to 2 separate analog ports. These two potentiometer values were read simultaneously. The images of the circuit and the program are provided below.
+We then hooked up 2 potentiometers and hooked them up to 2 separate analog ports. These two potentiometer values were read simultaneously. The images of the circuit and the program are provided below.
 
 
+![](https://github.com/csandersc142/BAE305-Sp19-Lab5/blob/master/103.png)
 
-
-
+https://www.arduino.cc/en/Tutorial/AnalogReadSerial
 
 ![](https://github.com/csandersc142/BAE305-Sp19-Lab5/blob/master/11.jpg)
 
@@ -67,6 +75,10 @@ The next 2 parts of this lab used push switches to activate the circuit and the 
 ![](https://github.com/csandersc142/BAE305-Sp19-Lab5/blob/master/13.png)
 
 ![](https://github.com/csandersc142/BAE305-Sp19-Lab5/blob/master/14.png)
+https://www.arduino.cc/en/Tutorial/DigitalReadSerial
+
+![](https://github.com/csandersc142/BAE305-Sp19-Lab5/blob/master/104.png)
+
 https://www.arduino.cc/en/Tutorial/DigitalReadSerial
 
 ![](https://github.com/csandersc142/BAE305-Sp19-Lab5/blob/master/15.jpg)
@@ -82,6 +94,10 @@ Now that the button was used with the arduino board, we hooked up an LED light t
 ![](https://github.com/csandersc142/BAE305-Sp19-Lab5/blob/master/18.png)
 https://www.arduino.cc/en/Tutorial/DigitalReadSerial
 
+![](https://github.com/csandersc142/BAE305-Sp19-Lab5/blob/master/105.png)
+
+https://www.arduino.cc/en/Tutorial/DigitalReadSerial
+
 
 ![](https://github.com/csandersc142/BAE305-Sp19-Lab5/blob/master/19.jpg)
 
@@ -95,6 +111,10 @@ Finally, instead of a push button, a potentiometer was used to adjust the input 
 ![](https://github.com/csandersc142/BAE305-Sp19-Lab5/blob/master/21.png)
 
 ![](https://github.com/csandersc142/BAE305-Sp19-Lab5/blob/master/22.png)
+https://www.arduino.cc/en/Tutorial/AnalogInOutSerial
+
+![](https://github.com/csandersc142/BAE305-Sp19-Lab5/blob/master/106.png)
+
 https://www.arduino.cc/en/Tutorial/AnalogInOutSerial
 
 ![](https://github.com/csandersc142/BAE305-Sp19-Lab5/blob/master/23.jpg)
