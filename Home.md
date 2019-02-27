@@ -116,33 +116,55 @@ Results of the tests are again included in the Assembly Procedures section above
 # Discussion
 It is very important to know the main sections of the arduino codes used and what they do.  The main sections are declarations, setup, and loop.  The declarations declare which variable name is assigned to which pin on the circuit board itself.  For example, int pushButton = 2; assigns the variable name of pushButton to digital pin 2.  The setup section of the code initializes serial communication at 9600 bits per second and then sets up the pin modes.  For example, pinMode(pushButton, INPUT); sets the pushButton variable that we previously set to digital pin 2 as an input variable.  That means the program will look for an input through this pin/variable.  Output pins/variables are set up in the same way.  The loop section of the program is the part that continuously runs over and over again.  digitalRead and digitalWrite commands are commonplace here as information is read and written to the proper ports.  Other code that is likely that we used here was an if-else statement, where if a certain input is sensed, then an action is taken; likewise a different action is taken upon a different input.  Other logic statements are often seen here as well.
 
-	For the Blink example code, we have a couple different things happening.  First, the built in LED is assigned naturally to digital pin 13, as described on the arduino website.  This allowed us to build an external circuit.  The built in LED is assigned as an output in the setup section of the code.  The loop here is quite simple and just writes the LED to turn on or off with the HIGH or LOW functions.
 
-	The AnalogReadSerial code is very simple as well.  The serial communication is first turned on with Serial.begin(9600);.  Then the sensor value is read with int sensorValue = analogRead(A0);.  The Serial.println(sensorValue); command is used to print the value into the serial output window.  We first modified the code to output the actual voltage values.  This is described in Assembly Procedures further.  Note that during this process we also used float instead of int for the values so that the decimals would be carried through to create a more accurate linearization of the values.  When we modified the code for the second potentiometer pictured in the Assembly Procedures section, we simply added another read line and another print line.  However, we went a step further with the printing and used 
+For the Blink example code, we have a couple different things happening.  First, the built in LED is assigned naturally to digital pin 13, as described on the arduino website.  This allowed us to build an external circuit.  The built in LED is assigned as an output in the setup section of the code.  The loop here is quite simple and just writes the LED to turn on or off with the HIGH or LOW functions.
+
+
+The AnalogReadSerial code is very simple as well.  The serial communication is first turned on with Serial.begin(9600);.  Then the sensor value is read with int sensorValue = analogRead(A0);.  The Serial.println(sensorValue); command is used to print the value into the serial output window.  We first modified the code to output the actual voltage values.  This is described in Assembly Procedures further.  Note that during this process we also used float instead of int for the values so that the decimals would be carried through to create a more accurate linearization of the values.  When we modified the code for the second potentiometer pictured in the Assembly Procedures section, we simply added another read line and another print line.  However, we went a step further with the printing and used 
+
+
 Serial.print("x:");
- Serial.print(x);
- Serial.print(" y: ");
- Serial.println(y);
+
+
+Serial.print(x);
+
+
+Serial.print(" y: ");
+
+
+Serial.println(y);
+
 
 Here's an example of the output:
+
+
 x:41 y: 31
+
+
 However, we used the appropriate volts units, etc.
 
-	For the DigitalReadSerial code, the same functions are performed as for the analog.  However, the read function is a bit different:  int buttonState = digitalRead(pushButton);.  We modified this code and the circuit (both pictured in Assembly Procedures).  Adding an if-else statement to the loop allowed us to tell the circuit/board to perform a different function based on the given inputs.
 
-	For the AnalogInOutSerial, we first give names to the pins used for the potentiometer and LED using the const int command, which makes the values not change.  After setting other variables and initializing serial communication, the last major difference from before is now that sensorValue is assigned to store the raw data from the potentiometer.  “Arduino has an analogRead range from 0 to 1023, and an analogWrite range only from 0 to 255,” as per the arduino website (https://www.arduino.cc/en/Tutorial/AnalogInOutSerial).  To fit the data to the smaller range and make the data dim the LED with the full range of values, the map() function is used: 
+For the DigitalReadSerial code, the same functions are performed as for the analog.  However, the read function is a bit different:  int buttonState = digitalRead(pushButton);.  We modified this code and the circuit (both pictured in Assembly Procedures).  Adding an if-else statement to the loop allowed us to tell the circuit/board to perform a different function based on the given inputs.
+
+
+For the AnalogInOutSerial, we first give names to the pins used for the potentiometer and LED using the const int command, which makes the values not change.  After setting other variables and initializing serial communication, the last major difference from before is now that sensorValue is assigned to store the raw data from the potentiometer.  “Arduino has an analogRead range from 0 to 1023, and an analogWrite range only from 0 to 255,” as per the arduino website (https://www.arduino.cc/en/Tutorial/AnalogInOutSerial).  To fit the data to the smaller range and make the data dim the LED with the full range of values, the map() function is used: 
+
 
 outputValue = map(sensorValue, 0, 1023, 0, 255);.
 
+
 The rest of the AnalogInOutSerial code simply prints the appropriate values.
 
-	For a more detailed description of the if-else statement we used, we will insert the code here:
+
+For a more detailed description of the if-else statement we used, we will insert the code here:
 
 
 ![](https://github.com/csandersc142/BAE305-Sp19-Lab5/blob/master/26.png)
 
 The code follows the logic that if the digital pin equal to buttonState reads high, then the pin named led will be written to have a high output as well and the LED will turn on.  Then the else part of the code basically says that if the buttonState is not coming in as high, then the led pin will be written as low and the LED will turn off.
 
-	Basically the only problems we encountered in the lab were how to write the multiple voltages in our modified AnalogReadSerial code without having them just thrown together one after the other, making it very hard to tell each apart.  Obviously, this was solved by following the guideline described above in this section.  
 
-	The other major challenge we faced was that we had a very minor syntax error (missing or having an extra { or } in our code) in the modified DigitalReadSerial code.  The issue was remedied with the TA’s help.  This reminded us to study up on our programming skill and to remember that every very small detail matters when writing a program or it all may just not work.
+Basically the only problems we encountered in the lab were how to write the multiple voltages in our modified AnalogReadSerial code without having them just thrown together one after the other, making it very hard to tell each apart.  Obviously, this was solved by following the guideline described above in this section.  
+
+
+The other major challenge we faced was that we had a very minor syntax error (missing or having an extra { or } in our code) in the modified DigitalReadSerial code.  The issue was remedied with the TA’s help.  This reminded us to study up on our programming skill and to remember that every very small detail matters when writing a program or it all may just not work.
